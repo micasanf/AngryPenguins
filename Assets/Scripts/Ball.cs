@@ -25,8 +25,8 @@ public class Ball : MonoBehaviour {
 
     public bool FirstHit = false;
 
-    public AudioClip bird_launch;
-    public AudioClip bird_hit;
+    public AudioClip penguin_launch;
+    public AudioClip penguin_hit;
     public AudioClip failed_level;
     public AudioSource audio;
 
@@ -68,7 +68,7 @@ public class Ball : MonoBehaviour {
     {
         if (colInfo.relativeVelocity.magnitude > 5)
         {
-            audio.PlayOneShot(bird_hit);
+            audio.PlayOneShot(penguin_hit);
         }
         FirstHit = true;
     }
@@ -79,7 +79,7 @@ public class Ball : MonoBehaviour {
 
         released = true;
 
-        audio.PlayOneShot(bird_launch);
+        audio.PlayOneShot(penguin_launch);
         GetComponent<SpringJoint2D>().enabled = false;
 		this.enabled = false;
 

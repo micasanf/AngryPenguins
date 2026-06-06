@@ -20,15 +20,15 @@ public class Enemy : MonoBehaviour {
 
     public AudioSource audio;
 
-    public AudioClip[] pig_noises;
-    private AudioClip pig_noise;
+    public AudioClip[] fish_noises;
+    private AudioClip fish_noise;
 
     public AudioClip[] death_noises;
     private AudioClip death_noise;
 
     void Start ()
 	{
-        Invoke("PlayPigNoises", (UnityEngine.Random.Range(5f, 17f)));
+        Invoke("PlayFishNoises", (UnityEngine.Random.Range(5f, 17f)));
         audio = GetComponent<AudioSource>();
         gm.GetComponent<GameMaster>().EnemiesAlive++;
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
@@ -81,13 +81,13 @@ public class Enemy : MonoBehaviour {
     }
 
 
-    public void PlayPigNoises()
+    public void PlayFishNoises()
     {
         float delay = UnityEngine.Random.Range(5f, 17f);
-        int index = UnityEngine.Random.Range(0, pig_noises.Length);
-        pig_noise = pig_noises[index];
-        audio.PlayOneShot(pig_noise);
-        Invoke("PlayPigNoises", delay);
+        int index = UnityEngine.Random.Range(0, fish_noises.Length);
+        fish_noise = fish_noises[index];
+        audio.PlayOneShot(fish_noise);
+        Invoke("PlayFishNoises", delay);
     }
 
 }
